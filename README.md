@@ -70,28 +70,6 @@ aether-harp/
 
 ---
 
-## Running Locally
-
-Because the app uses ES Modules and `AudioWorklet`, serve it over HTTP (`localhost`) rather than opening `index.html` via `file://`.
-
-```bash
-cd aether-harp
-python3 -m http.server 8080
-```
-
-Then open **http://localhost:8080** in a modern browser (Chrome, Edge, Firefox, or Safari).
-
----
-
-## Deploying Live
-
-Webcam (`getUserMedia`) and `AudioWorklet` require **HTTPS** on public URLs. Deploy the `aether-harp/` folder directly to any static HTTPS host:
-
-- **Netlify Drop**: Drag the `aether-harp/` folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
-- **Cloudflare Pages**: `npx wrangler pages deploy . --project-name=aether-harp`
-- **GitHub Pages**: Push to a repository with `index.html` at the root and enable **Settings → Pages → Deploy from branch (`main` / `/root`)**.
-
----
 
 ## Browser & Hardware Notes
 
