@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherHarp — Hand-Tracked Virtual String Instrument</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <video id="webcam" autoplay playsinline muted aria-hidden="true"></video>
+    <canvas id="stage"></canvas>
+
+    <!-- Minimal Top HUD -->
+    <header class="hud-top">
+      <div class="hud-group">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">AetherHarp</span>
+        </div>
+
+        <button id="camera-btn" class="btn btn-primary" type="button">
+          Start Camera
+        </button>
+
+        <div id="tracking-pill" class="pill status-idle" title="Camera & Hand Tracking Status">
+          <span class="status-dot"></span>
+          <span id="tracking-text">Camera Off</span>
+        </div>
+
+        <button id="audio-pill" class="pill pill-interactive status-locked" type="button" title="Click to initialize or mute/unmute audio">
+          <span class="status-dot"></span>
+          <span id="audio-text">Audio Locked</span>
+        </button>
+      </div>
+
+      <div class="hud-group">
+        <div class="pill" title="Active virtual strings">
+          <span class="pill-label">Strings</span>
+          <strong id="string-count">0</strong>
+        </div>
+
+        <label class="pill volume-control" title="Master Volume">
+          <span class="pill-label">Vol</span>
+          <input id="volume-slider" type="range" min="0" max="100" value="78" aria-label="Master Volume" />
+          <span id="volume-value" class="mono">78%</span>
+        </label>
+
+        <button id="backdrop-btn" class="btn btn-ghost" type="button" title="Toggle subtle mirrored camera silhouette">
+          Mirror: Low
+        </button>
+
+        <button id="clear-btn" class="btn btn-danger" type="button" disabled>
+          Clear Strings
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Visual Guide -->
+    <aside id="guide-card" class="guide-card">
+      <div class="guide-header">
+        <span>How to Play</span>
+        <button id="guide-toggle" class="guide-toggle" type="button" aria-label="Toggle guide">Hide</button>
+      </div>
+      <div id="guide-body" class="guide-body">
+        <div class="guide-step">
+          <div class="guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 24" fill="none">
+              <circle cx="8" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="28" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="12.5" y1="12" x2="23.5" y2="12" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Create String</strong>
+            <p>Pinch thumb &amp; index on <em>both hands</em>, stretch apart, then release to lock.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 24" fill="none">
+              <line x1="4" y1="7" x2="32" y2="7" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="10" y1="17" x2="26" y2="17" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Pitch Scale</strong>
+            <p>Longer = lower, shorter = higher across 24 notes (<code>C D Eb G Ab</code>).</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 24" fill="none">
+              <path d="M5 14 Q18 6 31 14" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M18 4 L18 20" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="18" cy="10" r="2.5" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Pluck &amp; Express</strong>
+            <p>Swipe any fingertip through a string. Faster swipes sound louder &amp; brighter.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Initial Start Overlay -->
+    <div id="start-overlay" class="overlay">
+      <div class="overlay-card">
+        <div class="overlay-badge">Karplus–Strong Physical Modeling • 24-Note Minor Pentatonic</div>
+        <h1>AetherHarp</h1>
+        <p class="overlay-subtitle">
+          Sculpt invisible strings in mid-air with both hands and play them like a futuristic harp.
+        </p>
+
+        <div class="overlay-steps">
+          <div class="overlay-step">
+            <span class="step-num">1</span>
+            <span>Enable webcam &amp; audio engine</span>
+          </div>
+          <div class="overlay-step">
+            <span class="step-num">2</span>
+            <span>Pinch both hands, pull apart &amp; release</span>
+          </div>
+          <div class="overlay-step">
+            <span class="step-num">3</span>
+            <span>Swipe any fingertip across strings to pluck</span>
+          </div>
+        </div>
+
+        <button id="overlay-start-btn" class="btn btn-primary btn-lg" type="button">
+          Start Camera &amp; Audio
+        </button>
+
+        <p id="error-banner" class="error-banner hidden" role="alert"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
